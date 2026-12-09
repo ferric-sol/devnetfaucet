@@ -6,12 +6,17 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "./lib/auth";
 import { Analytics } from "@vercel/analytics/react"
 import { Footer } from "./components/Footer";
+import { SITE_URL } from "./lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const airdropAmount = Number(process.env.NEXT_PUBLIC_AIRDROP_AMOUNT) || 20;
+const cooldownHours = Number(process.env.TIMEOUT_HOURS) || 24;
+
 export const metadata: Metadata = {
-  title: "Solana Devnet Faucet",
-  description: "Get devnet SOL for your Solana development projects",
+  metadataBase: new URL(SITE_URL),
+  title: `Solana Devnet Faucet: ${airdropAmount} devnet SOL every ${cooldownHours} hours`,
+  description: `Get ${airdropAmount} devnet SOL every ${cooldownHours} hours for developers who sign in with GitHub.`,
 };
 
 export default async function RootLayout({
