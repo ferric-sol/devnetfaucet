@@ -1,16 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AnswerPage, type Faq } from '../components/AnswerPage';
-import { FACTS_VERIFIED, RPC_CLOSED_MESSAGE, faucetConfig, getRpcFaucetStatus } from '../lib/answers';
+import { ELIGIBILITY, FACTS_VERIFIED, RPC_CLOSED_MESSAGE, faucetConfig, getRpcFaucetStatus } from '../lib/answers';
 
 const PATH = '/solana-airdrop-not-working';
-const TITLE = 'solana airdrop not working: "RPC faucet is closed" (410)';
+const CLOSED_TITLE = 'solana airdrop not working: "RPC faucet is closed" (410)';
+const OPEN_TITLE = 'solana airdrop not working on devnet: causes and fixes';
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   const { amount, cooldownHours } = faucetConfig();
+  const rpc = await getRpcFaucetStatus();
+  const why = rpc.closed === false
+    ? 'solana airdrop failing on devnet? Check the cluster and rate limits.'
+    : 'solana airdrop fails with error 410 because the public devnet RPC faucet is closed.';
   return {
-    title: TITLE,
-    description: `solana airdrop fails with error 410 because the public devnet RPC faucet is closed. Get ${amount} devnet SOL every ${cooldownHours}h from a web faucet instead.`,
+    title: rpc.closed === false ? OPEN_TITLE : CLOSED_TITLE,
+    description: `${why} Get ${amount} devnet SOL every ${cooldownHours}h from a web faucet instead.`,
     alternates: { canonical: PATH },
   };
 }
@@ -24,13 +29,13 @@ export default async function SolanaAirdropNotWorking() {
   const closed = rpc.closed !== false;
 
   const answerText = closed
-    ? `Because Solana closed the public RPC faucet on devnet and testnet. solana airdrop now gets error 410, "The RPC faucet is closed on this cluster"${rpc.checkedAt ? ` (checked ${rpc.checkedAt})` : ''}, whatever wallet or amount you use, so nothing in your setup is broken. Get devnet SOL from a web faucet instead: devnetfaucet.org sends ${amount} SOL every ${cooldownHours} hours with GitHub sign-in. For unlimited local SOL, run solana-test-validator.`
+    ? `Because Solana closed the public RPC faucet on devnet and testnet. solana airdrop now gets error 410, "The RPC faucet is closed on this cluster"${rpc.checkedAt ? ` (checked ${rpc.checkedAt})` : ''}, whatever wallet or amount you use, so nothing in your setup is broken. Get devnet SOL from a web faucet instead: devnetfaucet.org sends ${amount} SOL every ${cooldownHours} hours to ${ELIGIBILITY}. For unlimited local SOL, run solana-test-validator.`
     : `The public devnet RPC faucet is currently open, so failures usually mean a rate limit or a CLI pointed at mainnet-beta. Run solana config get to check the cluster, wait and retry, or use a web faucet: devnetfaucet.org sends ${amount} SOL every ${cooldownHours} hours with GitHub sign-in.`;
 
-  const faqs: Faq[] = [
+  const allFaqs: Faq[] = [
     {
       question: 'Will solana airdrop work again on devnet?',
-      answer: `Solana has not announced a reopening. faucet.solana.com, which the error message points to, is now the official way to get devnet SOL. This page re-checks the public RPC every few hours and will change if the faucet reopens.`,
+      answer: `The error message itself points to faucet.solana.com as the place to get test SOL. This page re-checks the public RPC every 6 hours and changes if the faucet reopens.`,
     },
     {
       question: 'Does solana airdrop work on a local validator?',
@@ -45,11 +50,13 @@ export default async function SolanaAirdropNotWorking() {
       answer: 'Mainnet has no faucet, so airdrops there always fail. Run solana config get, and if the RPC URL is mainnet-beta, switch with solana config set --url devnet.',
     },
   ];
+  // The faucet-closed questions only make sense while it is closed
+  const faqs = closed ? allFaqs : allFaqs.filter(f => !f.question.startsWith('Will') && !f.question.startsWith('Does requestAirdrop'));
 
   return (
     <AnswerPage
       path={PATH}
-      title={TITLE}
+      title={closed ? CLOSED_TITLE : OPEN_TITLE}
       h1="solana airdrop not working on devnet"
       question="Why is solana airdrop failing on devnet?"
       answer={answerText}

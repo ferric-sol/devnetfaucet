@@ -3,4 +3,4 @@
 > Solana devnet faucet: 20 devnet SOL every 24 hours for developers who sign in with GitHub. A person signs in and clicks Airdrop on https://www.devnetfaucet.org; there is no API key and no unauthenticated API.
 
 - [How to get devnet SOL](https://www.devnetfaucet.org/how-to-get-devnet-sol): every way to get devnet SOL, compared, with current limits.
-- [solana airdrop not working](https://www.devnetfaucet.org/solana-airdrop-not-working): why `solana airdrop` returns error 410 ("The RPC faucet is closed on this cluster") and what to use instead.
+- [solana airdrop not working](https://www.devnetfaucet.org/solana-airdrop-not-working): why `solana airdrop` fails on devnet (checked live every 6 hours) and what to use instead.

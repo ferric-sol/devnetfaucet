@@ -137,8 +137,8 @@ export default async function Home() {
         
         <p className="relative mt-6 max-w-2xl text-center text-sm text-gray-600 dark:text-gray-400">
           devnetfaucet.org sends {airdropAmount || 20} devnet SOL every {Number(process.env.TIMEOUT_HOURS) || 24} hours to developers who sign in with GitHub.
-          The <code>solana airdrop</code> command no longer works on devnet:{' '}
-          <Link href="/solana-airdrop-not-working" className="text-blue-600 dark:text-blue-400 hover:underline">why</Link>
+          Is <code>solana airdrop</code> failing?{' '}
+          <Link href="/solana-airdrop-not-working" className="text-blue-600 dark:text-blue-400 hover:underline">Here&apos;s why</Link>
           {' · '}
           <Link href="/how-to-get-devnet-sol" className="text-blue-600 dark:text-blue-400 hover:underline">all ways to get devnet SOL</Link>
         </p>

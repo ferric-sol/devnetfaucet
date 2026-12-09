@@ -5,6 +5,7 @@ import {
   FACTS_VERIFIED,
   OFFICIAL_FAUCET_LIMIT,
   ZEROTX_DRIP_LIMIT,
+  ELIGIBILITY,
   faucetConfig,
   getAirdropsLast24h,
   getRpcFaucetStatus,
@@ -13,11 +14,13 @@ import {
 const PATH = '/how-to-get-devnet-sol';
 const TITLE = 'How to get devnet SOL: Solana devnet faucets compared';
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   const { amount, cooldownHours } = faucetConfig();
+  const rpc = await getRpcFaucetStatus();
+  const lead = rpc.closed === false ? 'Every way to get devnet SOL, compared.' : 'solana airdrop no longer works on devnet.';
   return {
     title: TITLE,
-    description: `solana airdrop no longer works on devnet. Get ${amount} devnet SOL every ${cooldownHours}h at devnetfaucet.org, or compare faucet.solana.com, 0tx and a local validator.`,
+    description: `${lead} Get ${amount} devnet SOL every ${cooldownHours}h at devnetfaucet.org, or compare faucet.solana.com, 0tx and a local validator.`,
     alternates: { canonical: PATH },
   };
 }
@@ -32,7 +35,7 @@ export default async function HowToGetDevnetSol() {
   const cliSentence = rpc.closed === false
     ? `The solana airdrop command currently works on devnet, but it is rate limited and gives small amounts.`
     : `The solana airdrop command no longer works: Solana closed the public devnet RPC faucet, which answers with error 410${rpc.checkedAt ? ` (checked ${rpc.checkedAt})` : ''}.`;
-  const answerText = `Use a web faucet. ${cliSentence} devnetfaucet.org sends ${amount} devnet SOL every ${cooldownHours} hours to developers who sign in with GitHub; faucet.solana.com allows ${OFFICIAL_FAUCET_LIMIT}. Devnet SOL is free test currency with no value, and no faucet ever needs your private key or seed phrase.`;
+  const answerText = `Use a web faucet. ${cliSentence} devnetfaucet.org sends ${amount} devnet SOL every ${cooldownHours} hours to ${ELIGIBILITY}; faucet.solana.com allows ${OFFICIAL_FAUCET_LIMIT}. Devnet SOL is free test currency with no value, and no faucet ever needs your private key or seed phrase.`;
 
   const faqs: Faq[] = [
     {
@@ -43,7 +46,7 @@ export default async function HowToGetDevnetSol() {
     },
     {
       question: 'How much devnet SOL do I need to deploy a program?',
-      answer: `At least the rent for the program's data account, which grows with program size: on devnet that is about 0.26 SOL per 100 KB (getMinimumBalanceForRentExemption, checked ${FACTS_VERIFIED}), plus a temporary buffer account during the deploy and transaction fees. Small faucet drips often run out partway through a deploy, which is why devnetfaucet.org sends ${amount} SOL at a time.`,
+      answer: `At least the rent for the program's data account, which grows with program size: on devnet that is about 0.26 SOL per 100 KB (getMinimumBalanceForRentExemption, checked ${FACTS_VERIFIED}), plus transaction fees. devnetfaucet.org sends ${amount} SOL at a time.`,
     },
     {
       question: 'Who can use devnetfaucet.org?',
@@ -126,8 +129,9 @@ export default async function HowToGetDevnetSol() {
         <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">Get devnet SOL from devnetfaucet.org</h2>
         <ol className="mt-3 list-decimal pl-6 space-y-1">
           <li>Copy your wallet address (run <code>solana address</code>, or copy it from your wallet app).</li>
-          <li>Open <Link href="/" className="text-blue-600 dark:text-blue-400 hover:underline">devnetfaucet.org</Link> and sign in with GitHub.</li>
-          <li>Paste the address and click Airdrop. {amount} devnet SOL arrives in a few seconds.</li>
+          <li>Open <Link href="/" className="text-blue-600 dark:text-blue-400 hover:underline">devnetfaucet.org</Link>, paste the address and click <strong>Airdrop with GitHub</strong> to sign in.</li>
+          <li>Click <strong>Get Airdrop</strong>. If your GitHub account has no Solana project repo, the page first asks you to follow @ferric on X, post about the faucet and enter your X username.</li>
+          <li>{amount} devnet SOL arrives in a few seconds.</li>
           <li>Check it with <code>solana balance --url devnet</code>.</li>
         </ol>
       </section>

@@ -16,7 +16,7 @@ const cooldownHours = Number(process.env.TIMEOUT_HOURS) || 24;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: `Solana Devnet Faucet: ${airdropAmount} devnet SOL every ${cooldownHours} hours`,
-  description: `Get ${airdropAmount} devnet SOL every ${cooldownHours} hours with GitHub sign-in. solana airdrop no longer works on devnet; this faucet does.`,
+  description: `Get ${airdropAmount} devnet SOL every ${cooldownHours} hours for developers who sign in with GitHub.`,
 };
 
 export default async function RootLayout({

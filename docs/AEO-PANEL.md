@@ -1,6 +1,6 @@
 # AEO prompt panel
 
-Prompts to check whether ChatGPT, Perplexity and Google AI Overviews cite devnetfaucet.org. The table format matches pumpdata's `scripts/ops/chatgpt_cites.py`, so that script can run it unchanged.
+Prompts to check whether ChatGPT, Perplexity and Google AI Overviews cite devnetfaucet.org. Keep the `| # | prompt |` table format so a citation script can parse it.
 
 Score: "cited first on n of N" (run each prompt 3 times; one run proves nothing). Sort misses into: read but not cited (fix the page), never retrieved (fix ranking and titles), no search (fix brand mentions).
 

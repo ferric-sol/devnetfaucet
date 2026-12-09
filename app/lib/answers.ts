@@ -11,6 +11,9 @@ export const FACTS_VERIFIED = '2026-12-08';
 export const OFFICIAL_FAUCET_LIMIT = '2 requests every 8 hours (more with GitHub sign-in)';
 export const ZEROTX_DRIP_LIMIT = '0.1 SOL per address per 24 hours';
 
+// Who qualifies on devnetfaucet.org, in the words the answer pages use
+export const ELIGIBILITY = 'developers who sign in with GitHub (accounts without a Solana project repo first follow @ferric on X and post about the faucet)';
+
 export function faucetConfig() {
   return {
     amount: Number(process.env.NEXT_PUBLIC_AIRDROP_AMOUNT) || 20,
